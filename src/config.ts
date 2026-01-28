@@ -14,6 +14,10 @@ const ConfigSchema = z.object({
   // Path mappings for Docker
   pathMappings: z.record(z.string(), z.string()).optional(),
 
+  // VS Code sync settings
+  // Set to 0 to disable VS Code sync
+  vscodeSyncPort: z.number().int().nonnegative().default(9005),
+
   // Variable inspection limits
   maxDepth: z.number().int().positive().default(3),
   maxChildren: z.number().int().positive().default(128),
@@ -30,6 +34,7 @@ export function loadConfig(): Config {
     dbgpPort: parseInt(process.env.XDEBUG_PORT || '9003', 10),
     dbgpHost: process.env.XDEBUG_HOST || '0.0.0.0',
     commandTimeout: parseInt(process.env.COMMAND_TIMEOUT || '30000', 10),
+    vscodeSyncPort: parseInt(process.env.VSCODE_SYNC_PORT || '9005', 10),
     maxDepth: parseInt(process.env.MAX_DEPTH || '3', 10),
     maxChildren: parseInt(process.env.MAX_CHILDREN || '128', 10),
     maxData: parseInt(process.env.MAX_DATA || '2048', 10),
